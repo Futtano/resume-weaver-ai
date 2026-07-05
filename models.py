@@ -1,0 +1,56 @@
+from typing import Literal
+from pydantic import BaseModel, Field, EmailStr, HttpUrl
+from datetime import date
+
+class Resume(BaseModel):
+    name: str = Field(description="The name of the candidate", min_length=5, max_length=20)
+    email: EmailStr | None = Field(default=None, description="The email of the candidate")
+    phone: str | None = Field(default=None, description="The phone number of the candidate", regex=r"^\+?[1-9]\d{1,14}$")
+    urls: list[HttpUrl] | None = Field(default=None, description="URLs of candidate's GitHub, LinkedIn, etc.")
+
+class GenericSection(BaseModel):
+    title: str = Field(description="The title of the section", min_length=5, max_length=20)
+    main_content: str | None = Field(default=None, description="The main content of the section")
+    list_content: list[str] | None = Field(default=None, description="The bullet points content of the section")
+    associative_content: dict[str, str] | None = Field(default=None, description="The associative content of the section")
+
+class WorkExperience(BaseModel):
+    company_name: str = Field(description="The name of the company", min_length=5, max_length=20)
+    role: str = Field(description="The role of the candidate in the company", min_length=5, max_length=20)
+    start_date: date = Field(description="The start date of the candidate's work experience")
+    end_date: date | None | Literal['present'] = Field(default=None, description="The end date of the candidate's work experience")
+    description: str | None = Field(default=None, description="The description of the candidate's work experience")
+
+class Education(BaseModel):
+    school_name: str = Field(description="The name of the school", min_length=5, max_length=20)
+    degree: str = Field(description="The degree of the candidate", min_length=5, max_length=20)
+    cum_laude: bool | None = Field(default=None, description="Whether the candidate graduated with cum laude")
+    marks: float | None = Field(default=None, description="The marks of the candidate")
+    start_date: date = Field(description="The start date of the candidate's education")
+    end_date: date | None | Literal['present'] = Field(default=None, description="The end date of the candidate's education")
+    description: str | None = Field(default=None, description="The description of the candidate's education")
+
+class Certification(BaseModel):
+    name: str = Field(description="The name of the certification", min_length=5, max_length=20)
+    organization: str | None = Field(default=None, description="The organization that issued the certification", min_length=5, max_length=20)
+    issue_date: date = Field(description="The issue date of the certification")
+    expiration_date: date | None = Field(default=None, description="The expiration date of the certification")
+    description: str | None = Field(default=None, description="The description of the certification")
+
+class Project(BaseModel):
+    name: str = Field(description="The name of the project", min_length=5, max_length=20)
+    description: str | None = Field(default=None, description="The description of the project")
+    url: HttpUrl | None = Field(default=None, description="The URL of the project")
+    technologies: list[str] | None = Field(default=None, description="The technologies used in the project")
+
+class Publication(BaseModel):
+    title: str = Field(description="The title of the publication", min_length=5, max_length=20)
+    authors: list[str] = Field(description="The authors of the publication")
+    publication_date: date = Field(description="The publication date of the publication")
+    url: HttpUrl | None = Field(default=None, description="The URL of the publication")
+    description: str | None = Field(default=None, description="The description of the publication")
+
+class Award(BaseModel):
+    name: str = Field(description="The name of the award", min_length=5, max_length=20)
+    year: int | None = Field(default=None, description="The year of the award")
+    description: str | None = Field(default=None, description="The description of the award")
