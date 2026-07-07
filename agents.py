@@ -1,21 +1,20 @@
-import os
 import pymupdf4llm
 from pydantic_ai import Agent, RunContext
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
 from models import Resume
 import logfire
+from config import settings
 
 logfire.configure()
 logfire.instrument_pydantic_ai()
 
-API_KEY = os.getenv('OPENAI_API_KEY')
-BASE_URL = os.getenv('BASE_URL')
+
 
 model = OpenAIChatModel(
     'lightning-ai/deepseek-v4-pro',
     provider=OpenAIProvider(
-        base_url=BASE_URL, api_key=API_KEY
+        base_url=str(settings.base_url), api_key=settings.api_key
     ),
 )
 agent = Agent(model, deps_type=str, output_type=Resume)

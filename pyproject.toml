@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "pydantic-ai>=2.5.0",
+    "pydantic-settings>=2.14.2",
     "pymupdf4llm>=1.28.0",
 ]
 
