@@ -9,8 +9,6 @@ from config import settings
 logfire.configure()
 logfire.instrument_pydantic_ai()
 
-
-
 model = OpenAIChatModel(
     'lightning-ai/deepseek-v4-pro',
     provider=OpenAIProvider(
@@ -22,8 +20,8 @@ agent = Agent(model, deps_type=str, output_type=Resume)
 @agent.instructions
 def instructions(ctx: RunContext[str]) -> str:
     return f"""
-    You are a helpful assistant that parses the text of a resume and extracts the relevant information.
-    You will be given a text of a resume and you will need to extract all the information into the provided schema.
+    You are a helpful assistant that parses the text of a resume and extracts all the information into a structured format.
+    You will be given a text of a resume and you will fill the required schema with the content of the resume.
     Here is the resume text content:
     BEGIN RESUMECONTENT
     {ctx.deps}
@@ -32,6 +30,5 @@ def instructions(ctx: RunContext[str]) -> str:
 
 deps = pymupdf4llm.to_text("resume_NiCE_AI_Engineer.pdf")
 
-output = agent.run_sync("Parse the resume into the provided schema and return the result", deps=deps)
+output = agent.run_sync(deps=deps)
 print(output)
-
