@@ -23,12 +23,13 @@ def instructions(ctx: RunContext[str]) -> str:
     You are a helpful assistant that parses the text of a resume and extracts all the information into a structured format.
     You will be given a text of a resume and you will fill the required schema with the content of the resume.
     Here is the resume text content:
-    BEGIN RESUMECONTENT
+    BEGIN RESUME CONTENT
     {ctx.deps}
     END RESUME CONTENT
     """
 
-deps = pymupdf4llm.to_text("resume_NiCE_AI_Engineer.pdf")
+if __name__ == '__main__':
+    deps = pymupdf4llm.to_text("resume_NiCE_AI_Engineer.pdf")
 
-output = agent.run_sync(deps=deps)
-print(output)
+    output = agent.run_sync(deps=deps)
+    print(output)

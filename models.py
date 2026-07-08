@@ -35,7 +35,7 @@ class Certification(BaseModel):
 class Project(BaseModel):
     name: str = Field(description="The name of the project", min_length=5)
     description: str | None = Field( description="The description of the project")
-    url: HttpUrl | None = Field( description="The URL of the project")
+    url: str | None = Field( description="The URL of the project")
     technologies: list[str] | None = Field( description="The technologies used in the project")
 
 class Publication(BaseModel):
@@ -62,6 +62,7 @@ class Resume(BaseModel):
     email: EmailStr | None = Field(description="The email of the candidate")
     phone: str | None = Field(description="The phone number of the candidate", pattern=r"^\+?[1-9]\d{1,14}$")
     urls: list[HttpUrl] | None = Field(description="URLs of candidate's GitHub, LinkedIn, etc.")
+    professional_summary: str = Field(description="The professional summary for the candidate")
     sections: list[Section] = Field(description="The sections of the resume")
 
 # ---------------------------------------- JOB-POSTING-RELATED DATA MODELS----------------------------------------------------
@@ -77,3 +78,10 @@ class JobPost(BaseModel):
     skills: list[str] = Field(description="The skills relevant for the job")
     toolings: list[str] = Field(description="The toolings relevant for the job")
     nice_to_have: list[str] = Field(description="The skills, capabilities or other qualities that are considered a plus for the role")
+
+# ---------------------------------------- OTHER DATA MODELS------------------------------------------------------------------
+
+class TailoringContext(BaseModel):
+    resume : Resume = Field(description="The structured representation of the candidate's resume")
+    projects: list[Project] | None = Field(description="The candidate's projects")
+    job_postings: list[JobPost] = Field(description="The list of job postings to tailor the resume for")
